@@ -1,0 +1,48 @@
+STEP 1
+
+Movies collection - /api/movies
+Movies single - /api/movies/7
+
+Studios collection - /api/studios
+Studios single - /api/studios/7
+
+
+STEP 2
+
+List all movies:
+GET - /api/movies - 200 status code to signal successful data return
+GET - /api/movies/7 - 200 status code to signal successful data return
+POST - /api/movies - 201 status code to signal a new resource was created
+PUT - /api/movies/8 - 200 status code to signal successful update 
+DELETE - /api/movies/7 - 204 status code to signal success but nothing to return
+
+STEP 3
+
+{
+"id": 7
+"title": "Obsession",
+"releaseYear": 2026,
+"rating": 9.3,
+"studioId": 2
+}
+
+We are sending just the studio id since the client already knows about the studio we just need an id to link it to an existing studio.
+
+STEP 4
+
+404 not found - the resource doesn't exist 
+400 bad request - the client sends invalid data
+400 bad request - the json is malformed so the client is sending invalid data
+
+STEP 5
+
+/api/movies?year=2020
+/api/movies?minRating=9.0
+/api/movies?year=2020&minRating=9.0
+
+STEP 6
+
+GET - safe, never changes data
+POST - neither, every call creates a new movie
+PUT - idempotent, calling it multiple times gives same result
+DELETE - idempotent, calling it multiple times gives same result
